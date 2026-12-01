@@ -16,3 +16,4 @@
 {"ts": "2026-11-27T23:02:26+00:00", "event": "entry_filled", "trade_id": "A-20261127-HPQ", "symbol": "HPQ", "qty": 46, "price": 31.188696}
 {"ts": "2026-11-27T23:02:26+00:00", "event": "exit_filled", "trade_id": "A-20261125-DLTR", "symbol": "DLTR", "price": 147.285556, "reason": "stop"}
 {"ts": "2026-11-30T13:07:09+00:00", "event": "e_order_sent", "job": "morning", "delta": 8, "tif": "day", "exposure": 1.0, "client_order_id": "E-20261130-morning"}
+{"ts": "2026-12-01T13:59:32+00:00", "event": "e_order_sent", "job": "morning", "delta": -8, "tif": "day", "exposure": 1.0, "client_order_id": "E-20261201-morning"}
