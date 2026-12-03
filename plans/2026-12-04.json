@@ -1,0 +1,62 @@
+{
+  "session": "2026-12-04",
+  "signal_date": "2026-12-03",
+  "setup": "A",
+  "variant": "ema+fixed",
+  "equity_at_plan": 9908.21,
+  "entries": [],
+  "exits": [],
+  "skipped": [
+    {
+      "symbol": "COO",
+      "report_date": "2026-12-02",
+      "stage": "signal",
+      "reason": "EPS surprise nan% < 5%"
+    },
+    {
+      "symbol": "CRM",
+      "report_date": "2026-12-02",
+      "stage": "signal",
+      "reason": "gap -10.4% < 3%"
+    },
+    {
+      "symbol": "BF.B",
+      "report_date": "2026-12-03",
+      "stage": "signal",
+      "reason": "EPS surprise 1.9% < 5%"
+    },
+    {
+      "symbol": "DG",
+      "report_date": "2026-12-03",
+      "stage": "signal",
+      "reason": "EPS surprise 2.3% < 5%"
+    },
+    {
+      "symbol": "HRL",
+      "report_date": "2026-12-03",
+      "stage": "signal",
+      "reason": "EPS surprise -12.2% < 5%"
+    },
+    {
+      "symbol": "KR",
+      "report_date": "2026-12-03",
+      "stage": "signal",
+      "reason": "EPS surprise 2.9% < 5%"
+    }
+  ],
+  "warnings": [],
+  "funnel": {
+    "reports in period": 6,
+    "timing known (bmo/amc)": 6,
+    "price data on day 1": 6,
+    "EPS surprise >= 5%": 1,
+    "gap >= 3%": 0,
+    "close in upper half": 0,
+    "volume >= 2x avg": 0,
+    "liquid (price > $10, ADV > $50m)": 0,
+    "above 50 EMA": 0,
+    "no market regime filter": 0,
+    "next session exists": 0
+  },
+  "mode_tonight": "send"
+}
