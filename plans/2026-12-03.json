@@ -1,0 +1,44 @@
+{
+  "session": "2026-12-03",
+  "signal_date": "2026-12-02",
+  "setup": "A",
+  "variant": "ema+fixed",
+  "equity_at_plan": 9922.47,
+  "entries": [],
+  "exits": [],
+  "skipped": [
+    {
+      "symbol": "MRVL",
+      "report_date": "2026-12-01",
+      "stage": "signal",
+      "reason": "EPS surprise -0.3% < 5%"
+    },
+    {
+      "symbol": "NTAP",
+      "report_date": "2026-12-01",
+      "stage": "signal",
+      "reason": "gap -6.0% < 3%"
+    },
+    {
+      "symbol": "OKTA",
+      "report_date": "2026-12-01",
+      "stage": "signal",
+      "reason": "gap -1.9% < 3%"
+    }
+  ],
+  "warnings": [],
+  "funnel": {
+    "reports in period": 3,
+    "timing known (bmo/amc)": 3,
+    "price data on day 1": 3,
+    "EPS surprise >= 5%": 2,
+    "gap >= 3%": 0,
+    "close in upper half": 0,
+    "volume >= 2x avg": 0,
+    "liquid (price > $10, ADV > $50m)": 0,
+    "above 50 EMA": 0,
+    "no market regime filter": 0,
+    "next session exists": 0
+  },
+  "mode_tonight": "send"
+}
