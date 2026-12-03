@@ -19,3 +19,4 @@
 {"ts": "2026-12-01T13:59:32+00:00", "event": "e_order_sent", "job": "morning", "delta": -8, "tif": "day", "exposure": 1.0, "client_order_id": "E-20261201-morning"}
 {"ts": "2026-12-01T21:22:00+00:00", "event": "e_late", "job": "close", "at": "16:22"}
 {"ts": "2026-12-02T21:22:37+00:00", "event": "e_late", "job": "close", "at": "16:22"}
+{"ts": "2026-12-03T21:21:40+00:00", "event": "e_late", "job": "close", "at": "16:21"}
