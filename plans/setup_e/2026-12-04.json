@@ -1,0 +1,37 @@
+{
+  "session": "2026-12-04",
+  "morning": {
+    "mode": "send",
+    "exposure_target": 0.3809096838339067,
+    "target_shares": 5,
+    "current_shares": 13,
+    "equity": 9990.37,
+    "ref_price": 739.18,
+    "delta": -8,
+    "held_back": null,
+    "trend_in": true,
+    "sigma20": 0.3150353091372842,
+    "vol_scale": 0.3809096838339067,
+    "base": 0.3809096838339067,
+    "tom_full_day": false,
+    "tom_overnight": false,
+    "order": {
+      "id": "c7bf7949-8a7f-4d54-9ac4-ad26257b8b71",
+      "client_order_id": "E-20261204-morning",
+      "symbol": "SPY",
+      "side": "sell",
+      "type": "market",
+      "time_in_force": "day",
+      "status": "pending_new",
+      "order_class": "simple",
+      "qty": 8.0,
+      "filled_qty": 0.0,
+      "filled_avg_price": null,
+      "limit_price": null,
+      "stop_price": null,
+      "submitted_at": "2026-12-04T13:13:29.259321+00:00",
+      "filled_at": null,
+      "legs": []
+    }
+  }
+}
