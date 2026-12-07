@@ -1,0 +1,19 @@
+{
+  "session": "2026-12-07",
+  "morning": {
+    "mode": "send",
+    "exposure_target": 0.4319952199913299,
+    "target_shares": 5,
+    "current_shares": 5,
+    "equity": 9933.09,
+    "ref_price": 728.08,
+    "delta": 0,
+    "held_back": "no change",
+    "trend_in": true,
+    "sigma20": 0.27778085137703235,
+    "vol_scale": 0.4319952199913299,
+    "base": 0.4319952199913299,
+    "tom_full_day": false,
+    "tom_overnight": false
+  }
+}
