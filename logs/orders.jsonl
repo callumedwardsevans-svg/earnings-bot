@@ -23,3 +23,5 @@
 {"ts": "2026-12-04T13:13:29+00:00", "event": "e_order_sent", "job": "morning", "delta": -8, "tif": "day", "exposure": 0.3809096838339067, "client_order_id": "E-20261204-morning"}
 {"ts": "2026-12-09T13:26:17+00:00", "event": "e_order_sent", "job": "morning", "delta": 1, "tif": "day", "exposure": 0.45278281886095645, "client_order_id": "E-20261209-morning"}
 {"ts": "2026-12-10T13:37:50+00:00", "event": "entry_sent", "trade_id": "A-20261210-SNPS", "symbol": "SNPS", "qty": 3, "limit": 459.62, "stop": 437.23, "target": 526.78, "order_id": "b14a6750-9e07-49b5-8327-02573676b385"}
+{"ts": "2026-12-10T23:30:20+00:00", "event": "entry_filled", "trade_id": "A-20261210-SNPS", "symbol": "SNPS", "qty": 3, "price": 448.46}
+{"ts": "2026-12-10T23:30:20+00:00", "event": "exit_filled", "trade_id": "A-20261127-HPQ", "symbol": "HPQ", "price": 29.67, "reason": "stop"}

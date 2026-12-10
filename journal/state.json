@@ -54,7 +54,7 @@
     "A-20261127-HPQ": {
       "setup": "A",
       "variant": "ema+fixed",
-      "status": "open",
+      "status": "closed",
       "symbol": "HPQ",
       "sector": "Information Technology",
       "signal_date": "2026-11-25",
@@ -69,12 +69,15 @@
       "exit_by": null,
       "notes": "timing amc (agree); revenue surprise +2.5%",
       "shares": 46,
-      "entry_price": 31.188696
+      "entry_price": 31.188696,
+      "exit_price": 29.67,
+      "exit_date": "2026-12-10",
+      "exit_reason": "stop"
     },
     "A-20261210-SNPS": {
       "setup": "A",
       "variant": "ema+fixed",
-      "status": "submitted",
+      "status": "open",
       "symbol": "SNPS",
       "sector": "Information Technology",
       "signal_date": "2026-12-09",
@@ -87,7 +90,9 @@
       "eps_surprise_pct": 5.09,
       "gap_pct": 7.43,
       "exit_by": null,
-      "notes": "timing amc (agree); revenue surprise +0.1%"
+      "notes": "timing amc (agree); revenue surprise +0.1%",
+      "shares": 3,
+      "entry_price": 448.46
     }
   },
   "setup": "A",
