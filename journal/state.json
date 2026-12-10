@@ -70,6 +70,24 @@
       "notes": "timing amc (agree); revenue surprise +2.5%",
       "shares": 46,
       "entry_price": 31.188696
+    },
+    "A-20261210-SNPS": {
+      "setup": "A",
+      "variant": "ema+fixed",
+      "status": "submitted",
+      "symbol": "SNPS",
+      "sector": "Information Technology",
+      "signal_date": "2026-12-09",
+      "entry_date": "2026-12-10",
+      "ref_price": 459.62,
+      "stop": 437.23,
+      "target": 526.78,
+      "qty_ordered": 3,
+      "order_id": "b14a6750-9e07-49b5-8327-02573676b385",
+      "eps_surprise_pct": 5.09,
+      "gap_pct": 7.43,
+      "exit_by": null,
+      "notes": "timing amc (agree); revenue surprise +0.1%"
     }
   },
   "setup": "A",

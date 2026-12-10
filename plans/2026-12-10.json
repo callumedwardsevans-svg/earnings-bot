@@ -46,5 +46,22 @@
     "no market regime filter": 1,
     "next session exists": 1
   },
-  "mode_tonight": "send"
+  "mode_tonight": "send",
+  "submission": {
+    "mode": "send",
+    "sent": [
+      {
+        "kind": "entry (bracket)",
+        "symbol": "SNPS",
+        "qty": 3,
+        "limit": 459.62,
+        "stop": 437.23,
+        "target": 526.78,
+        "risk_usd": 67.17
+      }
+    ],
+    "skipped": [],
+    "errors": [],
+    "equity": 9870.03
+  }
 }
