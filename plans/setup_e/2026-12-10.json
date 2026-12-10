@@ -15,5 +15,8 @@
     "base": 0.45274366610997646,
     "tom_full_day": false,
     "tom_overnight": false
+  },
+  "close": {
+    "note": "not a TOM entry/exit day: nothing to do"
   }
 }
