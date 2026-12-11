@@ -25,3 +25,4 @@
 {"ts": "2026-12-10T13:37:50+00:00", "event": "entry_sent", "trade_id": "A-20261210-SNPS", "symbol": "SNPS", "qty": 3, "limit": 459.62, "stop": 437.23, "target": 526.78, "order_id": "b14a6750-9e07-49b5-8327-02573676b385"}
 {"ts": "2026-12-10T23:30:20+00:00", "event": "entry_filled", "trade_id": "A-20261210-SNPS", "symbol": "SNPS", "qty": 3, "price": 448.46}
 {"ts": "2026-12-10T23:30:20+00:00", "event": "exit_filled", "trade_id": "A-20261127-HPQ", "symbol": "HPQ", "price": 29.67, "reason": "stop"}
+{"ts": "2026-12-11T23:16:28+00:00", "event": "exit_filled", "trade_id": "A-20261210-SNPS", "symbol": "SNPS", "price": 435.0, "reason": "stop"}

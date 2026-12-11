@@ -77,7 +77,7 @@
     "A-20261210-SNPS": {
       "setup": "A",
       "variant": "ema+fixed",
-      "status": "open",
+      "status": "closed",
       "symbol": "SNPS",
       "sector": "Information Technology",
       "signal_date": "2026-12-09",
@@ -92,7 +92,10 @@
       "exit_by": null,
       "notes": "timing amc (agree); revenue surprise +0.1%",
       "shares": 3,
-      "entry_price": 448.46
+      "entry_price": 448.46,
+      "exit_price": 435.0,
+      "exit_date": "2026-12-11",
+      "exit_reason": "stop"
     }
   },
   "setup": "A",
