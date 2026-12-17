@@ -28,3 +28,4 @@
 {"ts": "2026-12-11T23:16:28+00:00", "event": "exit_filled", "trade_id": "A-20261210-SNPS", "symbol": "SNPS", "price": 435.0, "reason": "stop"}
 {"ts": "2026-12-16T20:53:44+00:00", "event": "late_start", "detail": "submit ran at 15:53 NY; skipped"}
 {"ts": "2026-12-16T20:53:44+00:00", "event": "e_late", "job": "morning", "at": "15:53"}
+{"ts": "2026-12-17T00:58:43+00:00", "event": "e_late", "job": "close", "at": "19:58"}
