@@ -1,0 +1,56 @@
+{
+  "session": "2026-12-17",
+  "signal_date": "2026-12-16",
+  "setup": "A",
+  "variant": "ema+fixed",
+  "equity_at_plan": 9784.95,
+  "entries": [
+    {
+      "trade_id": "A-20261217-JBL",
+      "symbol": "JBL",
+      "sector": "Information Technology",
+      "signal_date": "2026-12-16",
+      "entry_date": "2026-12-17",
+      "limit": 288.86,
+      "stop": 266.71,
+      "target": 355.3,
+      "qty": 3,
+      "risk_usd": 66.45,
+      "size_limited_by": "risk",
+      "eps_surprise_pct": 21.25,
+      "gap_pct": 20.85,
+      "exit_by": null,
+      "notes": "timing bmo (agree); revenue surprise +13.7%"
+    }
+  ],
+  "exits": [],
+  "skipped": [
+    {
+      "symbol": "GIS",
+      "report_date": "2026-12-15",
+      "stage": "signal",
+      "reason": "report timing not usable (unknown)"
+    },
+    {
+      "symbol": "NDSN",
+      "report_date": "2026-12-15",
+      "stage": "signal",
+      "reason": "EPS surprise -0.4% < 5%"
+    }
+  ],
+  "warnings": [],
+  "funnel": {
+    "reports in period": 3,
+    "timing known (bmo/amc)": 2,
+    "price data on day 1": 2,
+    "EPS surprise >= 5%": 1,
+    "gap >= 3%": 1,
+    "close in upper half": 1,
+    "volume >= 2x avg": 1,
+    "liquid (price > $10, ADV > $50m)": 1,
+    "above 50 EMA": 1,
+    "no market regime filter": 1,
+    "next session exists": 1
+  },
+  "mode_tonight": "send"
+}
