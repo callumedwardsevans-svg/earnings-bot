@@ -15,8 +15,8 @@ So since 2026-12-22 no job depends on one trigger. The workflow fires twice an h
 
 | Job | Can run between (New York) | What runs |
 |---|---|---|
-| **evening** | 16:35 and 09:28 on the next session (so also after midnight or at a weekend) | `evening.py` (A), `e_live.py evening` (E) |
-| **morning** | 00:00 and 09:28 | `submit_orders.py` (A), `e_live.py morning` (E) |
+| **evening** | 16:35 and 09:28 on the next session (so also after midnight or at a weekend) | `evening.py` (A), `e_live.py evening` (E), `h_live.py evening` (H) |
+| **morning** | 00:00 and 09:28 | `submit_orders.py` (A), `e_live.py morning` (E), `h_live.py morning` (H) |
 | **close** | from 5h15 before the session's actual close; only on turn-of-month entry/exit days | `e_live.py close` (E): waits, then sends 2 minutes before the close (12:58 on half days) |
 | **data** | any time on a weekday, once | `update_data.py` refresh and research backfill |
 
@@ -181,3 +181,22 @@ so live-vs-backtest differences show up every day), `logs/setup_e_YYYY-MM.log`.
 Register (dry run first):
 
     powershell -ExecutionPolicy Bypass -File scripts/windows/register_setup_e_tasks.ps1
+
+---
+
+# Setup H: adjusted dip-buying (untested experiment)
+
+Rules, evidence and how it's judged: [research/SETUP_H.md](research/SETUP_H.md). **No backtest was run** (the
+project owner's choice on 2026-12-22), so treat its results as an experiment, separate from A and E.
+
+- **Own paper account.** H is off until its keys are set. Create a third Alpaca paper account with $10,000,
+  put its keys in `.env` as `ALPACA_H_KEY_ID` / `ALPACA_H_SECRET_KEY`, and add the same two as repository
+  secrets. The code refuses to use A's or E's account.
+- **Weekly cycle:** sell at the week's first open, measure after that close, buy at the second open.
+- **All of Setup A's risk limits apply** (0.75% risk, 15% per position, 5 positions, 2 per sector, 2% daily
+  loss, no leverage, never through a report), and every position has a stop at the broker.
+- **Files on `bot-state`:** `journal/setup_h_state.json`, `journal/setup_h_trades.csv`, `plans/setup_h/`,
+  `reports/setup_h/`.
+- **See what it would pick now:** `python scripts/h_live.py evening --session YYYY-MM-DD` (sends and saves nothing).
+- **To stop only H:** delete its two repository secrets. Open positions keep their stops but won't be sold
+  weekly any more, so close them in Alpaca first.

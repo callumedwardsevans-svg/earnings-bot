@@ -30,6 +30,8 @@ COMMANDS = {
     "e_evening": ["scripts/e_live.py", "evening", "--send"],
     "a_morning": ["scripts/submit_orders.py", "--send"],
     "e_morning": ["scripts/e_live.py", "morning", "--send"],
+    "h_evening": ["scripts/h_live.py", "evening", "--send"],
+    "h_morning": ["scripts/h_live.py", "morning", "--send"],
     "e_close": ["scripts/e_live.py", "close", "--send"],
     "data": ["scripts/update_data.py", "--yahoo-backfill", "--earnings-backfill"],
 }
@@ -51,8 +53,9 @@ def main() -> int:
         print("The live state is on the bot-state branch, not on this machine, so --send only runs on GitHub "
               "Actions. For the offline fallback, copy the state here first and add --allow-local.", file=sys.stderr)
         return 2
+    settings = load_settings()
     try:
-        client = make_trading_client(load_settings())
+        client = make_trading_client(settings)
     except (LiveTradingRefused, RuntimeError) as exc:
         print(f"Refusing to start: {exc}", file=sys.stderr)
         return 1
@@ -60,6 +63,12 @@ def main() -> int:
     closes = calendar.session_closes()
     now = pd.Timestamp.now(tz=schedule.NY)
     ledger = json.loads(LEDGER.read_text(encoding="utf-8")) if LEDGER.exists() else schedule.new_ledger(now)
+    h_on = bool(settings.h_key_id and settings.h_secret_key)
+    if h_on:
+        ledger.setdefault("h_since", now.isoformat())  # nothing before this counts as missed
+    else:
+        ledger.pop("h_since", None)
+        print("Setup H is off: its account keys aren't set.")
     due, missed = schedule.review(now, sessions, closes, ledger)
     print(f"{now:%a %Y-%m-%d %H:%M} New York. Due: {', '.join(w.key for w in due) or 'nothing'}. "
           f"Missed: {', '.join(w.key for w in missed) or 'none'}.")

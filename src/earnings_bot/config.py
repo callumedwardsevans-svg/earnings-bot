@@ -73,7 +73,21 @@ class SetupBParams:  # pre-earnings run-up
     atr_stop_multiple: float = 1.5
 
 
+@dataclass(frozen=True)
+class SetupHParams:  # adjusted dip-buying (short-term residual reversal), docs/research/SETUP_H.md
+    universe_size: int = 100
+    dollar_volume_days: int = 60
+    min_price: float = 10.0
+    estimation_days: int = 252
+    signal_days: int = 5
+    candidate_fraction: float = 0.2  # the lowest fifth of scores, as in the study
+    entry_limit_buffer_pct: float = 2.0
+    atr_period: int = 14
+    atr_stop_multiple: float = 2.0
+
+
 UNIVERSE = UniverseParams()
+SETUP_H = SetupHParams()
 SETUP_A = SetupAParams()
 SETUP_B = SetupBParams()
 
@@ -103,6 +117,10 @@ class Settings:
     e_key_id: str = field(default="", repr=False)
     e_secret_key: str = field(default="", repr=False)
     e_base_url: str = "https://paper-api.alpaca.markets"
+    # Separate paper account for Setup H
+    h_key_id: str = field(default="", repr=False)
+    h_secret_key: str = field(default="", repr=False)
+    h_base_url: str = "https://paper-api.alpaca.markets"
 
 
 def load_settings(env_file: Path | None = None) -> Settings:
@@ -118,6 +136,9 @@ def load_settings(env_file: Path | None = None) -> Settings:
         e_key_id=os.getenv("ALPACA_E_KEY_ID", "").strip(),
         e_secret_key=os.getenv("ALPACA_E_SECRET_KEY", "").strip(),
         e_base_url=os.getenv("ALPACA_E_BASE_URL", "https://paper-api.alpaca.markets").strip(),
+        h_key_id=os.getenv("ALPACA_H_KEY_ID", "").strip(),
+        h_secret_key=os.getenv("ALPACA_H_SECRET_KEY", "").strip(),
+        h_base_url=os.getenv("ALPACA_H_BASE_URL", "").strip() or "https://paper-api.alpaca.markets",
     )
 
 

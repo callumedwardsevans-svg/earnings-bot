@@ -14,6 +14,7 @@ A rules-based **earnings-play** strategy for US stocks, backtested on daily data
 | 3b. Setup D: SPY/QQQ moving-average trend filter (and as a regime filter for A/B) | done: no regime filter adopted |
 | 4. Paper loop: plan → submit → reconcile, journal, daily report | **live paper orders since 2026-11-16** (Setup A), scheduled on **GitHub Actions** since 2026-11-18; live state on the [`bot-state`](https://github.com/callumedwardsevans-svg/earnings-bot/tree/bot-state) branch. **[Runbook](docs/PAPER_TRADING.md)** |
 | 4b. Setup E (SPY combined) paper loop | **live paper orders since 2026-11-16**, in its own paper account. See the Setup E section of the runbook |
+| 4c. Setup H (adjusted dip-buying) paper loop | built 2026-12-22, **untested experiment** (no backtest, by choice), waiting for its own paper account. **[Rules](docs/research/SETUP_H.md)** |
 | Research addendum (setups E, G, F) | done. **[Final results](docs/research/ADDENDUM_RESULTS.md)**: only Setup E passes (SPY/QQQ trend + vol target, on Alpaca), as drawdown insurance rather than extra return |
 | 5. Review after 6–8 weeks of paper trading | not started |
 
@@ -101,6 +102,7 @@ python scripts/run_oos_2002.py                     # pre-registered 2002-2015 ou
 python scripts/oos_controls.py                     # survivorship control: Setup A vs every report in the same stocks
 python scripts/evening.py [--send]                 # paper loop, evening: reconcile -> plan -> daily report
 python scripts/submit_orders.py [--send]           # paper loop, morning: re-check plan, send bracket orders
+python scripts/h_live.py evening --session 2026-12-21   # Setup H dry run: what it would have picked
 python scripts/tick.py                             # list which paper-trading jobs are due or missed (GitHub Actions runs it with --send)
 python -m pytest                  # run the tests
 ```

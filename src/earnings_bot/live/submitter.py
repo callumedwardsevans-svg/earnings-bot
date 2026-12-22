@@ -116,18 +116,21 @@ def submit(plan: dict, broker, state: dict, sectors: dict[str, str], send: bool,
         try:
             order_id = None
             if send:
-                o = broker.submit_bracket(e["symbol"], sz.shares, e["limit"], e["target"], e["stop"], e["trade_id"])
+                if e["target"] is None:  # Setup H: stop only, no profit target
+                    o = broker.submit_entry_with_stop(e["symbol"], sz.shares, e["limit"], e["stop"], e["trade_id"])
+                else:
+                    o = broker.submit_bracket(e["symbol"], sz.shares, e["limit"], e["target"], e["stop"], e["trade_id"])
                 order_id = o["id"]
                 state["trades"][e["trade_id"]] = {
-                    "setup": LIVE_SETUP, "variant": LIVE_VARIANT, "status": "submitted", "symbol": e["symbol"],
+                    "setup": plan.get("setup", LIVE_SETUP), "variant": plan.get("variant", LIVE_VARIANT), "status": "submitted", "symbol": e["symbol"],
                     "sector": e["sector"], "signal_date": e["signal_date"], "entry_date": e["entry_date"],
                     "ref_price": e["limit"], "stop": e["stop"], "target": e["target"], "qty_ordered": sz.shares,
-                    "order_id": order_id, "eps_surprise_pct": e["eps_surprise_pct"], "gap_pct": e["gap_pct"],
+                    "order_id": order_id, "eps_surprise_pct": e.get("eps_surprise_pct"), "gap_pct": e.get("gap_pct"),
                     "exit_by": e.get("exit_by"), "notes": e["notes"],
                 }
             occupied.append(e["sector"])
             cash -= sz.shares * e["limit"]
-            out["sent"].append({"kind": "entry (bracket)", "symbol": e["symbol"], "qty": sz.shares,
+            out["sent"].append({"kind": "entry (bracket)" if e["target"] is not None else "entry (with stop)", "symbol": e["symbol"], "qty": sz.shares,
                                 "limit": e["limit"], "stop": e["stop"], "target": e["target"],
                                 "risk_usd": round(sz.risk_usd, 2)})
             log_event("entry_sent" if send else "entry_dry_run", trade_id=e["trade_id"], symbol=e["symbol"],

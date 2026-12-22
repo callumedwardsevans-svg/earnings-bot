@@ -85,6 +85,18 @@ def make_trading_client_e(settings: Settings, confirm: Callable[[], bool] = _int
     return TradingClient(settings.e_key_id, settings.e_secret_key, paper=is_paper)
 
 
+def make_trading_client_h(settings: Settings, confirm: Callable[[], bool] = _interactive_confirm):
+    """Client for Setup H's separate paper account (same paper-only guard)."""
+    is_paper = check_endpoint(settings.h_base_url, settings.allow_live, confirm)
+    if not settings.h_key_id or not settings.h_secret_key:
+        raise RuntimeError("ALPACA_H_KEY_ID / ALPACA_H_SECRET_KEY are missing (Setup H's own paper account).")
+    if settings.h_key_id in (settings.alpaca_key_id, settings.e_key_id):
+        raise RuntimeError("Setup H must have its own paper account; these keys belong to Setup A or E.")
+    from alpaca.trading.client import TradingClient
+
+    return TradingClient(settings.h_key_id, settings.h_secret_key, paper=is_paper)
+
+
 def make_trading_client(settings: Settings, confirm: Callable[[], bool] = _interactive_confirm):
     """Build an alpaca-py TradingClient after the paper-only guard passes."""
     is_paper = check_endpoint(settings.alpaca_base_url, settings.allow_live, confirm)
@@ -163,6 +175,17 @@ class AlpacaBroker:
             symbol=symbol, qty=qty, side=OrderSide.BUY, time_in_force=TimeInForce.GTC, limit_price=limit,
             order_class=OrderClass.BRACKET, take_profit=TakeProfitRequest(limit_price=take_profit),
             stop_loss=StopLossRequest(stop_price=stop), client_order_id=client_order_id)
+        return _order_dict(self.client.submit_order(req))
+
+    def submit_entry_with_stop(self, symbol: str, qty: int, limit: float, stop: float, client_order_id: str) -> dict:
+        """Limit buy with a stop-loss that goes live when it fills, and no profit target. GTC, so the
+        stop stays at the broker overnight; the evening reconcile cancels an unfilled entry."""
+        from alpaca.trading.enums import OrderClass, OrderSide, TimeInForce
+        from alpaca.trading.requests import LimitOrderRequest, StopLossRequest
+
+        req = LimitOrderRequest(
+            symbol=symbol, qty=qty, side=OrderSide.BUY, time_in_force=TimeInForce.GTC, limit_price=limit,
+            order_class=OrderClass.OTO, stop_loss=StopLossRequest(stop_price=stop), client_order_id=client_order_id)
         return _order_dict(self.client.submit_order(req))
 
     def submit_sell_at_open(self, symbol: str, qty: int, client_order_id: str) -> dict:

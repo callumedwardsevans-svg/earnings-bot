@@ -59,6 +59,8 @@ jobs:
       ALPACA_E_KEY_ID: ${{ secrets.ALPACA_E_KEY_ID }}
       ALPACA_E_SECRET_KEY: ${{ secrets.ALPACA_E_SECRET_KEY }}
       ALPACA_E_BASE_URL: ${{ secrets.ALPACA_E_BASE_URL }}
+      ALPACA_H_KEY_ID: ${{ secrets.ALPACA_H_KEY_ID }}  # Setup H stays off until these two are set
+      ALPACA_H_SECRET_KEY: ${{ secrets.ALPACA_H_SECRET_KEY }}
       FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
       ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
       PYTHONIOENCODING: utf-8
