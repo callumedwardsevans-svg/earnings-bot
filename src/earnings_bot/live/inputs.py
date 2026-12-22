@@ -94,5 +94,6 @@ def next_report_dates(settings: Settings, today: pd.Timestamp,
                                                     "revenue_estimate"]].copy()
         snap.insert(0, "snapshot_date", pd.Timestamp(today).normalize())
         snap["source"] = "finnhub"
+        snap["captured_at"] = pd.Timestamp.now(tz="UTC")  # a late run may come after some releases
         write_parquet(snap.reset_index(drop=True), CONSENSUS_LOG_DIR / f"{pd.Timestamp(today).date()}.parquet")
     return cal.groupby("symbol").report_date.min().to_dict()

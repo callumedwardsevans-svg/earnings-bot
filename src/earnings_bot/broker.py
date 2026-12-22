@@ -131,6 +131,9 @@ class AlpacaBroker:
         return {"equity": float(a.equity), "last_equity": float(a.last_equity), "cash": float(a.cash),
                 "status": getattr(a.status, "value", str(a.status)), "trading_blocked": bool(a.trading_blocked)}
 
+    def market_is_open(self) -> bool:
+        return bool(self.client.get_clock().is_open)
+
     def positions(self) -> dict[str, dict]:
         return {p.symbol: {"qty": float(p.qty), "avg_entry_price": float(p.avg_entry_price),
                            "current_price": float(p.current_price or 0), "unrealized_pl": float(p.unrealized_pl or 0)}

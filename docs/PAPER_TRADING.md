@@ -9,12 +9,25 @@ The scheduled runs moved from Windows Task Scheduler to GitHub Actions
 ([`.github/workflows/paper-trading.yml`](../.github/workflows/paper-trading.yml)): same scripts, same
 trading logic, nothing depends on your PC being on. The local tasks were removed.
 
-| UTC (weekdays) | New York (winter / summer) | Job |
+GitHub starts scheduled runs late: about an hour as a rule, and up to 20 hours in mid-December 2026.
+So since 2026-12-22 no job depends on one trigger. The workflow fires twice an hour, every day, and
+[`scripts/tick.py`](../scripts/tick.py) runs whatever is due and not yet done:
+
+| Job | Can run between (New York) | What runs |
 |---|---|---|
-| 12:05 | 07:05 / 08:05 | **morning**: `submit_orders.py --send` (A), then `e_live.py morning --send` (E) |
-| 19:20 | 14:20 / 15:20, E waits to 15:58 | **close**: `e_live.py close --send` (E; only acts on turn-of-month entry/exit days) |
-| 22:15 | 17:15 / 18:15 | **evening**: `evening.py --send` (A), then `e_live.py evening --send` (E) |
-| 05:30 | 00:30 / 01:30 | **data**: `update_data.py` refresh and research backfill |
+| **evening** | 16:35 and 09:28 on the next session (so also after midnight or at a weekend) | `evening.py` (A), `e_live.py evening` (E) |
+| **morning** | 00:00 and 09:28 | `submit_orders.py` (A), `e_live.py morning` (E) |
+| **close** | from 5h15 before the session's actual close; only on turn-of-month entry/exit days | `e_live.py close` (E): waits, then sends 2 minutes before the close (12:58 on half days) |
+| **data** | any time on a weekday, once | `update_data.py` refresh and research backfill |
+
+`journal/run_ledger.json` (on `bot-state`) records what has been done, so nothing runs twice, and every
+order also has a fixed ID per session. The windows are in
+[`live/schedule.py`](../src/earnings_bot/live/schedule.py).
+
+**What a run's colour means.** Green: everything due was done, or nothing was due (most runs). Red: a job
+failed (it's retried on later runs, up to 10 times), finished with a problem to read in the report, or
+missed its window (reported once). "Cancelled" runs are normal: GitHub keeps only one run waiting while
+another is in progress.
 
 - **State** (journal, plans, reports, order log) lives on the public
   [`bot-state`](https://github.com/callumedwardsevans-svg/earnings-bot/tree/bot-state) branch; each run
@@ -25,13 +38,14 @@ trading logic, nothing depends on your PC being on. The local tasks were removed
   in a private Actions cache, and the consensus log is also kept as a 90-day private artifact.
 - **Keys** are repository secrets (Settings → Secrets and variables → Actions), masked in the public logs.
   The workflow only runs on its schedule or a manual trigger, never on pull requests.
-- **Manual runs / dry runs:** Actions tab → Paper trading → Run workflow (choose the job; "send"
-  unticked = dry run), or `gh workflow run "Paper trading" -f job=evening -f send=false`.
+- **Manual runs / dry runs:** Actions tab -> Paper trading -> Run workflow. "due" with "send" unticked lists
+  what is due and does nothing else. A single job with "send" unticked is a dry run and saves no state.
+  With "send" ticked, "due" behaves exactly like a scheduled run.
 - **Kill switch on Actions:** a `STOP` file only works where the scripts run. To stop orders, disable the
   workflow (`gh workflow disable "Paper trading"`, or the Actions tab), and re-enable it to resume.
-- **Timing caveat:** GitHub can start scheduled runs 5-30 minutes late (rarely, skip one). The schedules
-  leave room for that; a run that starts too late refuses to send, exactly as before, and the run is
-  marked failed so it shows in the Actions tab and GitHub's failure email.
+- **What can still go wrong:** GitHub doesn't guarantee start times. If no run starts at all during a
+  window (the morning one is 9.5 hours long), that job is missed and the next run goes red. If that keeps
+  happening, the reliable fix is an external timer or a small always-on server.
 
 The Windows scripts in `scripts/windows/` are kept as an offline fallback but aren't registered.
 
@@ -43,8 +57,8 @@ after the open; others report the same. So the live loops now use:
 
 - **fills at the open** (Setup E's morning changes, Setup A's scheduled exits): a market order with DAY
   time-in-force sent before the open, which Alpaca queues and routes at the open;
-- **fills at the close** (Setup E's turn-of-month entries/exits): a market order sent at 15:58 New
-  York, filling about two minutes before the close.
+- **fills at the close** (Setup E's turn-of-month entries/exits): a market order sent two minutes before
+  the session's actual close: 15:58 New York, or 12:58 on half days.
 
 Setup A's entries are unchanged (limit bracket orders). The backtests assume fills at the open and
 close, which these orders match closely.
@@ -56,9 +70,9 @@ close, which these orders match closely.
 | 13:25 | 08:25 (09:25 in clock-change weeks) | `submit_orders.py` | Kill switch → account check → scheduled exits (cancel bracket legs, market sell queued for the open) → daily-loss check → re-size each planned entry on live equity/cash, re-check limits → GTC bracket orders |
 | 22:00 | 17:00 (18:00) | `evening.py` | Reconcile fills (cancel unfilled entries) → update journal → refresh prices + Finnhub/Yahoo earnings → plan tomorrow's entries/exits → write `reports/YYYY-MM-DD.md` |
 
-Both scripts check New York time and the trading calendar themselves. The morning script refuses to
-send anything at or after 09:28 NY, so a run delayed by sleep or a reboot can't send orders into a
-live market.
+The UK times are typical; see the table at the top for the windows. Both scripts check New York time and
+the trading calendar themselves. The morning script refuses to send anything at or after 09:28 NY, so a
+late run can't send orders into a live market.
 
 ## Safety
 
@@ -142,8 +156,15 @@ owner on 2026-11-16**, for Setup E in its own paper account only; every other se
 | UK time | New York | Job | What it does |
 |---|---|---|---|
 | 13:27 | 08:27 / 09:27 | `e_live.py morning` | Exposure for today = 1.0 on a TOM full day, else yesterday's base target -> market order queued before the open for the change in whole shares |
-| 19:20 UTC | waits to 15:58 NY | `e_live.py close` | Only on TOM entry (day -2) and exit (day +3) days: market order at 15:58 New York, ~2 minutes before the close |
+| 20:58 | 2 min before the actual close | `e_live.py close` | Only on TOM entry (day -2) and exit (day +3) days: market order at 15:58 New York (12:58 on half days) |
 | 22:05 | after the close | `e_live.py evening` | Settle fills (or virtual fills), journal, backtest shadow, report |
+
+**Orders still waiting to fill count as part of the position**, and a buy is trimmed if position plus
+buys on order would pass 100%. This fixes a bug: 2026-11-27 was a half day, the close order was sent after
+the 13:00 close and queued to Monday, and Monday's morning job bought the same shares again. E held 21 SPY
+(154% of equity) on 2026-11-30, breaking the no-leverage rule, until the next morning. The close job now
+uses the real closing time and refuses once the market is shut, and the evening job cancels anything left
+unfilled and fails the run if exposure is above the cap.
 
 Files: `plans/setup_e/`, `reports/setup_e/`, `journal/setup_e_daily_{dry,live}.csv` (daily position,
 equity, SPY, and a **backtest shadow**: the same rules run on the same prices from the start date,

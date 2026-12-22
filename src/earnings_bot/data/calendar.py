@@ -22,6 +22,8 @@ log = logging.getLogger(__name__)
 
 SESSIONS_PATH = CALENDAR_DIR / "nyse_sessions.parquet"
 CAL_START = date(2000, 1, 1)
+BARS_FINAL = pd.Timedelta(hours=16, minutes=35)  # New York: daily bars are complete from here
+OPEN_CUTOFF = pd.Timedelta(hours=9, minutes=28)  # New York: last moment to queue orders for the open
 
 
 def fetch_sessions(trading_client, start: date = CAL_START, end: date | None = None) -> pd.DataFrame:
@@ -51,6 +53,28 @@ def load_sessions(trading_client=None, min_end: date | None = None) -> pd.Dateti
             raise RuntimeError("Session calendar missing/stale; pass a trading client to refresh it.")
         df = fetch_sessions(trading_client)
     return pd.DatetimeIndex(df.session).normalize()
+
+
+def session_closes() -> pd.Series:
+    """Actual closing time (New York, tz-naive) per session, including early closes."""
+    df = read_parquet(SESSIONS_PATH)
+    return pd.Series(pd.DatetimeIndex(df.close), index=pd.DatetimeIndex(df.session).normalize())
+
+
+def session_to_wrap_up(now: pd.Timestamp, sessions: pd.DatetimeIndex) -> pd.Timestamp | None:
+    """The finished session an evening run at ``now`` (New York time) belongs to.
+
+    That's today from 16:35, and still the last session after midnight or over a weekend, up to
+    09:28 on the next session. None while a session is in progress.
+    """
+    day = pd.Timestamp(now.date())
+    since_midnight = now.tz_localize(None) - day
+    if day in sessions:
+        if since_midnight >= BARS_FINAL:
+            return day
+        if since_midnight >= OPEN_CUTOFF:
+            return None
+    return previous_session(day, sessions)
 
 
 def next_session(d, sessions: pd.DatetimeIndex, inclusive: bool) -> pd.Timestamp | None:

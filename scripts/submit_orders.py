@@ -59,13 +59,18 @@ def main() -> int:
         return 1
     plan = journal.load_plan(today)
     if plan is None:
-        print(f"No plan for {today.date()} (plans/{today.date()}.json). Nothing to do.")
-        return 0
+        print(f"No plan for {today.date()} (plans/{today.date()}.json): the evening run hasn't happened.", file=sys.stderr)
+        return 1
 
     state = journal.load_state()
     sectors = universe.load_sp500().set_index("symbol").sector.to_dict()
     out = submit(plan, AlpacaBroker(client), state, sectors, send=args.send, kill_switch=False)
-    plan["submission"] = out
+    # keep what an earlier real run today already sent, so a repeated or dry run doesn't wipe the record
+    prior = plan.get("submission") or {}
+    if prior.get("mode") == "send":
+        plan["submission"] = {**out, "sent": prior["sent"] + out["sent"]} if args.send else prior
+    else:
+        plan["submission"] = out
     journal.save_plan(plan)
     journal.save_state(state)
     journal.write_journal(state)

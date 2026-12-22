@@ -101,6 +101,7 @@ python scripts/run_oos_2002.py                     # pre-registered 2002-2015 ou
 python scripts/oos_controls.py                     # survivorship control: Setup A vs every report in the same stocks
 python scripts/evening.py [--send]                 # paper loop, evening: reconcile -> plan -> daily report
 python scripts/submit_orders.py [--send]           # paper loop, morning: re-check plan, send bracket orders
+python scripts/tick.py                             # list which paper-trading jobs are due or missed (GitHub Actions runs it with --send)
 python -m pytest                  # run the tests
 ```
 

@@ -45,15 +45,19 @@ def main() -> int:
     broker = AlpacaBroker(client)
     sessions = calendar.load_sessions(client)
     now = pd.Timestamp.now(tz=NY)
-    today = pd.Timestamp(now.date())
+    # A late run (after midnight, or over a weekend) still belongs to the last finished session.
+    today = pd.Timestamp(now.date()) if args.force_time else calendar.session_to_wrap_up(now, sessions)
+    if today is None:
+        print(f"It's {now:%H:%M} in New York: a session is in progress, so there's no evening to run. Nothing done.",
+              file=sys.stderr)
+        return 1
     if today not in sessions:
         print(f"{today.date()} is not a trading session; nothing to do.")
         return 0
-    if not args.force_time and now.time() < pd.Timestamp("16:20").time():
-        print(f"It's {now:%H:%M} in New York; the evening run waits for the close (use --force-time to override).")
-        return 0
+    print(f"Evening run for {today.date()}")
     nxt = calendar.next_session(today, sessions, inclusive=False)
     problems: list[str] = []
+    retry = False  # set when the run should be tried again rather than accepted
 
     state = journal.load_state()
     state.setdefault("setup", "A")
@@ -66,7 +70,14 @@ def main() -> int:
         recon = reconciler.reconcile(broker, state, today, send=args.send)
     except Exception as exc:
         problems.append(f"reconcile failed: {exc}")
+        retry = True
         traceback.print_exc()
+    # list the day's trades from the saved state too, so a repeated run writes the same report
+    for tid, t in state["trades"].items():
+        if t["status"] in ("open", "closed") and t["entry_date"] == str(today.date()) and tid not in recon["opened"]:
+            recon["opened"].append(tid)
+        if t["status"] == "closed" and t.get("exit_date") == str(today.date()) and tid not in recon["closed"]:
+            recon["closed"].append(tid)
     journal.save_state(state)
     journal.write_journal(state)
 
@@ -82,7 +93,7 @@ def main() -> int:
             problems.append(f"price update errors for {len(errs)} symbols: {', '.join(errs[:10])}")
         spy_close = float(px["SPY"].close.loc[:today].iloc[-1])
         if today not in px["SPY"].index:
-            problems.append(f"today's SPY bar is missing; the plan may be using stale prices")
+            raise RuntimeError(f"the SPY bar for {today.date()} is missing; not planning on stale prices")
         account, positions = broker.account(), broker.positions()
         if state.get("start") is None and args.send:  # performance baseline starts with live paper orders
             state["start"] = {"date": str(today.date()), "equity": account["equity"], "spy_close": spy_close}
@@ -91,18 +102,24 @@ def main() -> int:
         plan = planner.build_plan(today, nxt, reports, px, sessions, uni, next_reports, account, positions, state,
                                   kill_switch=kill_switch_active())
         plan["mode_tonight"] = "send" if args.send else "dry run"
+        sent_already = (journal.load_plan(nxt) or {}).get("submission")
+        if sent_already:  # a repeated evening run after the morning's orders: keep their record
+            plan["submission"] = sent_already
         journal.save_plan(plan)
         print(f"Plan for {nxt.date()}: {len(plan['entries'])} entries, {len(plan['exits'])} exits, "
               f"{len(plan['skipped'])} skipped")
     except Exception as exc:
         problems.append(f"planning failed: {exc}")
+        retry = True
         traceback.print_exc()
         account, positions = broker.account(), broker.positions()
 
     journal.save_state(state)
     path = write_daily_report(today, state, account, positions, recon, morning, plan, spy_close, problems)
     print(f"Report: {path}")
-    return 1 if problems else 0
+    for p in problems:
+        print(f"PROBLEM: {p}")
+    return 1 if retry else 3 if problems else 0  # 1 = try again, 3 = done but look at the report
 
 
 if __name__ == "__main__":

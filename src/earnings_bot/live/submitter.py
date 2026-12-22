@@ -67,13 +67,18 @@ def submit(plan: dict, broker, state: dict, sectors: dict[str, str], send: bool,
         if not pos or pos["qty"] <= 0:
             skip(x, "no position any more (already closed)")
             continue
+        exit_id = f"{x['trade_id']}-exit"
         try:
             if send:
+                prior = broker.order_by_client_id(exit_id)
+                if prior is not None and (prior["status"] in OPEN or prior["filled_qty"] > 0):
+                    skip(x, "exit already submitted")  # cancelling below would remove our own queued sell
+                    continue
                 for o in working_orders(broker, x["symbol"]):
                     broker.cancel(o["id"])
                 if not _wait_until_no_open_orders(broker, x["symbol"]):
                     raise RuntimeError("bracket legs still open after cancel; exit not sent")
-                o = broker.submit_sell_at_open(x["symbol"], int(pos["qty"]), f"{x['trade_id']}-exit")
+                o = broker.submit_sell_at_open(x["symbol"], int(pos["qty"]), exit_id)
                 state["trades"][x["trade_id"]]["exit_order_id"] = o["id"]
             state["trades"].get(x["trade_id"], {})["planned_exit_reason"] = x["reason"]
             out["sent"].append({"kind": "exit (market sell at the open)", "symbol": x["symbol"], "qty": int(pos["qty"]),

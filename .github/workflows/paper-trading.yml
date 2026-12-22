@@ -1,32 +1,27 @@
 name: Paper trading
 
-# Replaces the Windows Task Scheduler tasks. Same scripts, same trading logic.
-# Times are UTC (GitHub cron). The scripts check New York time themselves, so these only need to
-# land in the right window in both US daylight-saving regimes, with room for GitHub's start delays:
-#   12:05 UTC  morning  = 07:05 (winter) / 08:05 (summer) New York; orders refused at/after 09:28 NY
-#   19:20 UTC  close    = 14:20 / 15:20 New York; Setup E waits until 15:58 NY, then sends a market order
-#   22:15 UTC  evening  = 17:15 / 18:15 New York, after the daily bars are final
-#   05:30 UTC  data     = daily data refresh and research backfill
-# Weekdays only; the scripts also skip market holidays using the trading calendar.
+# GitHub starts scheduled runs late (usually ~1 hour, up to 20 hours in December 2026), so no job
+# depends on one trigger. This fires twice an hour, every day, and scripts/tick.py runs whatever is due in
+# New York time and not yet done (journal/run_ledger.json on the bot-state branch). Most runs find
+# nothing to do and pass. A run fails if a job failed, had problems, or missed its window.
+# The windows are in src/earnings_bot/live/schedule.py. Weekend runs can still finish Friday's evening job.
 on:
   schedule:
-    - cron: "5 12 * * 1-5"
-    - cron: "20 19 * * 1-5"
-    - cron: "15 22 * * 1-5"
-    - cron: "30 5 * * 1-5"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
     inputs:
       job:
-        description: Which job to run
+        description: What to run (due = whatever is due now, like a scheduled run)
         type: choice
-        options: [morning, close, evening, data]
+        options: [due, morning, close, evening, data]
+        default: due
         required: true
       send:
-        description: Send paper orders (untick for a dry run)
+        description: Send paper orders and save state (untick for a dry run; with "due" it only lists the jobs)
         type: boolean
         default: false
       force_time:
-        description: Dry runs only - skip the time-of-day checks (for testing)
+        description: Dry runs of a single job only - skip the time-of-day checks (for testing)
         type: boolean
         default: false
 
@@ -56,7 +51,7 @@ env:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 150  # Setup E's close job can wait up to ~100 minutes for 15:58 NY
+    timeout-minutes: 350  # Setup E's close job can wait up to 5h15 for the close; GitHub's limit is 6h
     env:
       ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
@@ -76,19 +71,13 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             job="${{ inputs.job }}"; send="${{ inputs.send }}"; force="${{ inputs.force_time }}"
           else
-            case "${{ github.event.schedule }}" in
-              "5 12 * * 1-5")  job=morning ;;
-              "20 19 * * 1-5") job=close ;;
-              "15 22 * * 1-5") job=evening ;;
-              "30 5 * * 1-5")  job=data ;;
-              *) echo "unknown schedule"; exit 1 ;;
-            esac
-            send=true; force=false
+            job=due; send=true; force=false
           fi
           flag=""; [ "$send" = "true" ] && flag="--send"
           [ "$send" != "true" ] && [ "$force" = "true" ] && flag="--force-time"
           echo "job=$job" >> "$GITHUB_OUTPUT"
           echo "flag=$flag" >> "$GITHUB_OUTPUT"
+          echo "send=$send" >> "$GITHUB_OUTPUT"
           echo "Job: $job  flags: ${flag:-'(dry run)'}"
 
       - uses: actions/setup-python@v5
@@ -122,7 +111,12 @@ jobs:
         run: |
           set +e
           rc=0
-          case "${{ steps.pick.outputs.job }}" in
+          job="${{ steps.pick.outputs.job }}"
+          # "due" reports what it ran itself; a single job always counts as having run
+          [ "$job" != "due" ] && echo "ran=$job" >> "$GITHUB_OUTPUT"
+          case "$job" in
+            due)
+              python scripts/tick.py ${{ steps.pick.outputs.flag }} || rc=1 ;;
             morning)
               python scripts/submit_orders.py ${{ steps.pick.outputs.flag }} || rc=1
               python scripts/e_live.py morning ${{ steps.pick.outputs.flag }} || rc=1 ;;
@@ -137,7 +131,7 @@ jobs:
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
 
       - name: Save state to the bot-state branch
-        if: always()
+        if: always() && steps.pick.outputs.send == 'true'  # dry runs never touch the live state
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -150,18 +144,18 @@ jobs:
           cd _state
           git add -A
           if git diff --cached --quiet; then echo "state unchanged"; exit 0; fi
-          git commit -q -m "state: ${{ steps.pick.outputs.job }} $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -q -m "state: ${{ steps.run.outputs.ran || 'tick' }} $(date -u +%Y-%m-%dT%H:%MZ)"
           git push origin "HEAD:$STATE_BRANCH"
 
       - name: Save data cache
-        if: always()
+        if: always() && steps.run.outputs.ran != ''
         uses: actions/cache/save@v4
         with:
           path: ${{ env.CACHE_PATHS }}
           key: bot-data-${{ github.run_id }}
 
       - name: Back up the pre-report consensus log (private artifact, not published)
-        if: always() && steps.pick.outputs.job == 'evening'
+        if: always() && contains(steps.run.outputs.ran, 'evening')
         uses: actions/upload-artifact@v4
         with:
           name: consensus-log-${{ github.run_id }}
