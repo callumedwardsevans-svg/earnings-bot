@@ -1,0 +1,179 @@
+{
+  "session": "2026-12-23",
+  "signal_date": "2026-12-22",
+  "setup": "H",
+  "variant": "residual-reversal-weekly",
+  "equity_at_plan": 10000.0,
+  "entry_week": "2026-12-21",
+  "entries": [
+    {
+      "trade_id": "H-20261223-SNPS",
+      "symbol": "SNPS",
+      "sector": "Information Technology",
+      "signal_date": "2026-12-22",
+      "entry_date": "2026-12-23",
+      "limit": 430.54,
+      "stop": 378.33,
+      "target": null,
+      "qty": 1,
+      "risk_usd": 52.21,
+      "size_limited_by": "risk",
+      "exit_by": "2026-12-28",
+      "notes": "rank 1; score -2.25; 5-day return -5.6%, unexplained -12.4%"
+    },
+    {
+      "trade_id": "H-20261223-AMAT",
+      "symbol": "AMAT",
+      "sector": "Information Technology",
+      "signal_date": "2026-12-22",
+      "entry_date": "2026-12-23",
+      "limit": 305.94,
+      "stop": 257.05,
+      "target": null,
+      "qty": 1,
+      "risk_usd": 48.89,
+      "size_limited_by": "risk",
+      "exit_by": "2026-12-28",
+      "notes": "rank 2; score -1.46; 5-day return +3.4%, unexplained -9.9%"
+    },
+    {
+      "trade_id": "H-20261223-NKE",
+      "symbol": "NKE",
+      "sector": "Consumer Discretionary",
+      "signal_date": "2026-12-22",
+      "entry_date": "2026-12-23",
+      "limit": 33.27,
+      "stop": 30.15,
+      "target": null,
+      "qty": 24,
+      "risk_usd": 74.88,
+      "size_limited_by": "risk",
+      "exit_by": "2026-12-28",
+      "notes": "rank 3; score -1.44; 5-day return -3.5%, unexplained -7.0%"
+    },
+    {
+      "trade_id": "H-20261223-PFE",
+      "symbol": "PFE",
+      "sector": "Health Care",
+      "signal_date": "2026-12-22",
+      "entry_date": "2026-12-23",
+      "limit": 26.8,
+      "stop": 24.93,
+      "target": null,
+      "qty": 40,
+      "risk_usd": 74.8,
+      "size_limited_by": "risk",
+      "exit_by": "2026-12-28",
+      "notes": "rank 6; score -1.23; 5-day return -1.2%, unexplained -3.4%"
+    },
+    {
+      "trade_id": "H-20261223-HD",
+      "symbol": "HD",
+      "sector": "Consumer Discretionary",
+      "signal_date": "2026-12-22",
+      "entry_date": "2026-12-23",
+      "limit": 337.05,
+      "stop": 315.78,
+      "target": null,
+      "qty": 3,
+      "risk_usd": 63.81,
+      "size_limited_by": "risk",
+      "exit_by": "2026-12-28",
+      "notes": "rank 11; score -1.08; 5-day return +0.0%, unexplained -3.3%"
+    }
+  ],
+  "exits": [],
+  "skipped": [
+    {
+      "symbol": "MU",
+      "rank": 4,
+      "score": -1.34,
+      "reason": "max 2 positions in Information Technology"
+    },
+    {
+      "symbol": "LRCX",
+      "rank": 5,
+      "score": -1.26,
+      "reason": "max 2 positions in Information Technology"
+    },
+    {
+      "symbol": "COHR",
+      "rank": 7,
+      "score": -1.21,
+      "reason": "max 2 positions in Information Technology"
+    },
+    {
+      "symbol": "CRM",
+      "rank": 8,
+      "score": -1.15,
+      "reason": "max 2 positions in Information Technology"
+    },
+    {
+      "symbol": "KLAC",
+      "rank": 9,
+      "score": -1.1,
+      "reason": "max 2 positions in Information Technology"
+    },
+    {
+      "symbol": "TER",
+      "rank": 10,
+      "score": -1.09,
+      "reason": "max 2 positions in Information Technology"
+    },
+    {
+      "symbol": "AMGN",
+      "rank": 12,
+      "score": -1.07,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "MDT",
+      "rank": 13,
+      "score": -1.0,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "LLY",
+      "rank": 14,
+      "score": -0.96,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "SNDK",
+      "rank": 15,
+      "score": -0.86,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "GS",
+      "rank": 16,
+      "score": -0.83,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "MRVL",
+      "rank": 17,
+      "score": -0.75,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "TSLA",
+      "rank": 18,
+      "score": -0.63,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "JNJ",
+      "rank": 19,
+      "score": -0.63,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "MRK",
+      "rank": 20,
+      "score": -0.61,
+      "reason": "max 5 open positions"
+    }
+  ],
+  "warnings": []
+}

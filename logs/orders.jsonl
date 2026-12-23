@@ -38,3 +38,18 @@
 {"ts": "2026-12-21T20:55:19+00:00", "event": "late_start", "detail": "submit ran at 15:55 NY; skipped"}
 {"ts": "2026-12-21T20:55:20+00:00", "event": "e_late", "job": "morning", "at": "15:55"}
 {"ts": "2026-12-22T01:39:21+00:00", "event": "e_late", "job": "close", "at": "20:39"}
+{"ts": "2026-12-23T01:49:54+00:00", "event": "skipped", "setup": "H", "symbol": "MU", "reason": "max 2 positions in Information Technology", "stage": "plan"}
+{"ts": "2026-12-23T01:49:54+00:00", "event": "skipped", "setup": "H", "symbol": "LRCX", "reason": "max 2 positions in Information Technology", "stage": "plan"}
+{"ts": "2026-12-23T01:49:54+00:00", "event": "skipped", "setup": "H", "symbol": "COHR", "reason": "max 2 positions in Information Technology", "stage": "plan"}
+{"ts": "2026-12-23T01:49:54+00:00", "event": "skipped", "setup": "H", "symbol": "CRM", "reason": "max 2 positions in Information Technology", "stage": "plan"}
+{"ts": "2026-12-23T01:49:54+00:00", "event": "skipped", "setup": "H", "symbol": "KLAC", "reason": "max 2 positions in Information Technology", "stage": "plan"}
+{"ts": "2026-12-23T01:49:54+00:00", "event": "skipped", "setup": "H", "symbol": "TER", "reason": "max 2 positions in Information Technology", "stage": "plan"}
+{"ts": "2026-12-23T01:49:54+00:00", "event": "skipped", "setup": "H", "symbol": "AMGN", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-23T01:49:54+00:00", "event": "skipped", "setup": "H", "symbol": "MDT", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-23T01:49:54+00:00", "event": "skipped", "setup": "H", "symbol": "LLY", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-23T01:49:54+00:00", "event": "skipped", "setup": "H", "symbol": "SNDK", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-23T01:49:54+00:00", "event": "skipped", "setup": "H", "symbol": "GS", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-23T01:49:54+00:00", "event": "skipped", "setup": "H", "symbol": "MRVL", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-23T01:49:54+00:00", "event": "skipped", "setup": "H", "symbol": "TSLA", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-23T01:49:54+00:00", "event": "skipped", "setup": "H", "symbol": "JNJ", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-23T01:49:54+00:00", "event": "skipped", "setup": "H", "symbol": "MRK", "reason": "max 5 open positions", "stage": "plan"}
