@@ -175,5 +175,58 @@
       "reason": "max 5 open positions"
     }
   ],
-  "warnings": []
+  "warnings": [],
+  "submission": {
+    "mode": "send",
+    "sent": [
+      {
+        "kind": "entry (with stop)",
+        "symbol": "SNPS",
+        "qty": 1,
+        "limit": 430.54,
+        "stop": 378.33,
+        "target": null,
+        "risk_usd": 52.21
+      },
+      {
+        "kind": "entry (with stop)",
+        "symbol": "AMAT",
+        "qty": 1,
+        "limit": 305.94,
+        "stop": 257.05,
+        "target": null,
+        "risk_usd": 48.89
+      },
+      {
+        "kind": "entry (with stop)",
+        "symbol": "NKE",
+        "qty": 24,
+        "limit": 33.27,
+        "stop": 30.15,
+        "target": null,
+        "risk_usd": 74.88
+      },
+      {
+        "kind": "entry (with stop)",
+        "symbol": "PFE",
+        "qty": 40,
+        "limit": 26.8,
+        "stop": 24.93,
+        "target": null,
+        "risk_usd": 74.8
+      },
+      {
+        "kind": "entry (with stop)",
+        "symbol": "HD",
+        "qty": 3,
+        "limit": 337.05,
+        "stop": 315.78,
+        "target": null,
+        "risk_usd": 63.81
+      }
+    ],
+    "skipped": [],
+    "errors": [],
+    "equity": 10000.0
+  }
 }

@@ -4,7 +4,98 @@
     "equity": 10000.0,
     "spy_close": 728.7
   },
-  "trades": {},
+  "trades": {
+    "H-20261223-SNPS": {
+      "setup": "H",
+      "variant": "residual-reversal-weekly",
+      "status": "submitted",
+      "symbol": "SNPS",
+      "sector": "Information Technology",
+      "signal_date": "2026-12-22",
+      "entry_date": "2026-12-23",
+      "ref_price": 430.54,
+      "stop": 378.33,
+      "target": null,
+      "qty_ordered": 1,
+      "order_id": "179b8968-58a2-4d79-982b-f05343e32288",
+      "eps_surprise_pct": null,
+      "gap_pct": null,
+      "exit_by": "2026-12-28",
+      "notes": "rank 1; score -2.25; 5-day return -5.6%, unexplained -12.4%"
+    },
+    "H-20261223-AMAT": {
+      "setup": "H",
+      "variant": "residual-reversal-weekly",
+      "status": "submitted",
+      "symbol": "AMAT",
+      "sector": "Information Technology",
+      "signal_date": "2026-12-22",
+      "entry_date": "2026-12-23",
+      "ref_price": 305.94,
+      "stop": 257.05,
+      "target": null,
+      "qty_ordered": 1,
+      "order_id": "276fc72c-a819-4cac-b5ac-b67cc559c891",
+      "eps_surprise_pct": null,
+      "gap_pct": null,
+      "exit_by": "2026-12-28",
+      "notes": "rank 2; score -1.46; 5-day return +3.4%, unexplained -9.9%"
+    },
+    "H-20261223-NKE": {
+      "setup": "H",
+      "variant": "residual-reversal-weekly",
+      "status": "submitted",
+      "symbol": "NKE",
+      "sector": "Consumer Discretionary",
+      "signal_date": "2026-12-22",
+      "entry_date": "2026-12-23",
+      "ref_price": 33.27,
+      "stop": 30.15,
+      "target": null,
+      "qty_ordered": 24,
+      "order_id": "eb93e98d-5323-45fa-93ab-05c195ffd88d",
+      "eps_surprise_pct": null,
+      "gap_pct": null,
+      "exit_by": "2026-12-28",
+      "notes": "rank 3; score -1.44; 5-day return -3.5%, unexplained -7.0%"
+    },
+    "H-20261223-PFE": {
+      "setup": "H",
+      "variant": "residual-reversal-weekly",
+      "status": "submitted",
+      "symbol": "PFE",
+      "sector": "Health Care",
+      "signal_date": "2026-12-22",
+      "entry_date": "2026-12-23",
+      "ref_price": 26.8,
+      "stop": 24.93,
+      "target": null,
+      "qty_ordered": 40,
+      "order_id": "afcb1c06-9277-4f48-935c-6eb1a45e14d9",
+      "eps_surprise_pct": null,
+      "gap_pct": null,
+      "exit_by": "2026-12-28",
+      "notes": "rank 6; score -1.23; 5-day return -1.2%, unexplained -3.4%"
+    },
+    "H-20261223-HD": {
+      "setup": "H",
+      "variant": "residual-reversal-weekly",
+      "status": "submitted",
+      "symbol": "HD",
+      "sector": "Consumer Discretionary",
+      "signal_date": "2026-12-22",
+      "entry_date": "2026-12-23",
+      "ref_price": 337.05,
+      "stop": 315.78,
+      "target": null,
+      "qty_ordered": 3,
+      "order_id": "8dae3151-df53-4c48-94f4-75a622d4d18c",
+      "eps_surprise_pct": null,
+      "gap_pct": null,
+      "exit_by": "2026-12-28",
+      "notes": "rank 11; score -1.08; 5-day return +0.0%, unexplained -3.3%"
+    }
+  },
   "universes": {
     "2026-12-22": [
       "NVDA",
@@ -108,5 +199,6 @@
       "AXP",
       "RTX"
     ]
-  }
+  },
+  "last_entry_week": "2026-12-21"
 }
