@@ -59,3 +59,8 @@
 {"ts": "2026-12-23T08:52:17+00:00", "event": "entry_sent", "trade_id": "H-20261223-NKE", "symbol": "NKE", "qty": 24, "limit": 33.27, "stop": 30.15, "target": null, "order_id": "eb93e98d-5323-45fa-93ab-05c195ffd88d"}
 {"ts": "2026-12-23T08:52:17+00:00", "event": "entry_sent", "trade_id": "H-20261223-PFE", "symbol": "PFE", "qty": 40, "limit": 26.8, "stop": 24.93, "target": null, "order_id": "afcb1c06-9277-4f48-935c-6eb1a45e14d9"}
 {"ts": "2026-12-23T08:52:17+00:00", "event": "entry_sent", "trade_id": "H-20261223-HD", "symbol": "HD", "qty": 3, "limit": 337.05, "stop": 315.78, "target": null, "order_id": "8dae3151-df53-4c48-94f4-75a622d4d18c"}
+{"ts": "2026-12-23T21:39:18+00:00", "event": "entry_filled", "trade_id": "H-20261223-SNPS", "symbol": "SNPS", "qty": 1, "price": 422.0}
+{"ts": "2026-12-23T21:39:18+00:00", "event": "entry_filled", "trade_id": "H-20261223-AMAT", "symbol": "AMAT", "qty": 1, "price": 294.42}
+{"ts": "2026-12-23T21:39:18+00:00", "event": "entry_filled", "trade_id": "H-20261223-NKE", "symbol": "NKE", "qty": 24, "price": 32.86}
+{"ts": "2026-12-23T21:39:18+00:00", "event": "entry_filled", "trade_id": "H-20261223-PFE", "symbol": "PFE", "qty": 40, "price": 26.38}
+{"ts": "2026-12-23T21:39:18+00:00", "event": "entry_filled", "trade_id": "H-20261223-HD", "symbol": "HD", "qty": 3, "price": 332.74}

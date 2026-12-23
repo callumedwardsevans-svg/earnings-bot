@@ -1,1 +1,6 @@
 trade_id,setup,variant,ticker,signal_date,entry_date,entry_price,stop_price,target_price,shares,exit_date,exit_price,exit_reason,pnl_usd,r_multiple,eps_surprise_pct,gap_pct,notes
+H-20261223-AMAT,H,residual-reversal-weekly,AMAT,2026-12-22,2026-12-23,294.42,257.05,,1,,,,,,,,"rank 2; score -1.46; 5-day return +3.4%, unexplained -9.9%"
+H-20261223-HD,H,residual-reversal-weekly,HD,2026-12-22,2026-12-23,332.74,315.78,,3,,,,,,,,"rank 11; score -1.08; 5-day return +0.0%, unexplained -3.3%"
+H-20261223-NKE,H,residual-reversal-weekly,NKE,2026-12-22,2026-12-23,32.86,30.15,,24,,,,,,,,"rank 3; score -1.44; 5-day return -3.5%, unexplained -7.0%"
+H-20261223-PFE,H,residual-reversal-weekly,PFE,2026-12-22,2026-12-23,26.38,24.93,,40,,,,,,,,"rank 6; score -1.23; 5-day return -1.2%, unexplained -3.4%"
+H-20261223-SNPS,H,residual-reversal-weekly,SNPS,2026-12-22,2026-12-23,422.0,378.33,,1,,,,,,,,"rank 1; score -2.25; 5-day return -5.6%, unexplained -12.4%"
