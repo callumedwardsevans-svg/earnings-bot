@@ -8,5 +8,12 @@
   "entries": [],
   "exits": [],
   "skipped": [],
-  "warnings": []
+  "warnings": [],
+  "submission": {
+    "mode": "send",
+    "sent": [],
+    "skipped": [],
+    "errors": [],
+    "equity": 10012.59
+  }
 }
