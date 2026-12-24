@@ -1,0 +1,43 @@
+{
+  "session": "2026-12-28",
+  "signal_date": "2026-12-24",
+  "setup": "H",
+  "variant": "residual-reversal-weekly",
+  "equity_at_plan": 10025.11,
+  "entry_week": null,
+  "entries": [],
+  "exits": [
+    {
+      "trade_id": "H-20261223-SNPS",
+      "symbol": "SNPS",
+      "qty": 1,
+      "reason": "weekly exit"
+    },
+    {
+      "trade_id": "H-20261223-AMAT",
+      "symbol": "AMAT",
+      "qty": 1,
+      "reason": "weekly exit"
+    },
+    {
+      "trade_id": "H-20261223-NKE",
+      "symbol": "NKE",
+      "qty": 24,
+      "reason": "weekly exit"
+    },
+    {
+      "trade_id": "H-20261223-PFE",
+      "symbol": "PFE",
+      "qty": 40,
+      "reason": "weekly exit"
+    },
+    {
+      "trade_id": "H-20261223-HD",
+      "symbol": "HD",
+      "qty": 3,
+      "reason": "weekly exit"
+    }
+  ],
+  "skipped": [],
+  "warnings": []
+}
