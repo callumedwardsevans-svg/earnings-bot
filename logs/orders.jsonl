@@ -90,3 +90,8 @@
 {"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "LITE", "reason": "max 5 open positions", "stage": "plan"}
 {"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "MS", "reason": "max 5 open positions", "stage": "plan"}
 {"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "PG", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T10:06:03+00:00", "event": "exit_sent", "symbol": "SNPS", "qty": 1, "reason": "weekly exit", "trade_id": "H-20261223-SNPS"}
+{"ts": "2026-12-29T10:06:03+00:00", "event": "exit_sent", "symbol": "AMAT", "qty": 1, "reason": "weekly exit", "trade_id": "H-20261223-AMAT"}
+{"ts": "2026-12-29T10:06:03+00:00", "event": "exit_sent", "symbol": "NKE", "qty": 24, "reason": "weekly exit", "trade_id": "H-20261223-NKE"}
+{"ts": "2026-12-29T10:06:03+00:00", "event": "exit_sent", "symbol": "PFE", "qty": 40, "reason": "weekly exit", "trade_id": "H-20261223-PFE"}
+{"ts": "2026-12-29T10:06:03+00:00", "event": "exit_sent", "symbol": "HD", "qty": 3, "reason": "weekly exit", "trade_id": "H-20261223-HD"}

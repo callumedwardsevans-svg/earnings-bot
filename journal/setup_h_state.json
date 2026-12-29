@@ -23,7 +23,9 @@
       "exit_by": "2026-12-28",
       "notes": "rank 1; score -2.25; 5-day return -5.6%, unexplained -12.4%",
       "shares": 1,
-      "entry_price": 422.0
+      "entry_price": 422.0,
+      "exit_order_id": "6e23c6d0-81c5-474a-abf5-0fda8d02bbda",
+      "planned_exit_reason": "weekly exit"
     },
     "H-20261223-AMAT": {
       "setup": "H",
@@ -43,7 +45,9 @@
       "exit_by": "2026-12-28",
       "notes": "rank 2; score -1.46; 5-day return +3.4%, unexplained -9.9%",
       "shares": 1,
-      "entry_price": 294.42
+      "entry_price": 294.42,
+      "exit_order_id": "c95cba40-2103-43cf-a39f-bc0083acc026",
+      "planned_exit_reason": "weekly exit"
     },
     "H-20261223-NKE": {
       "setup": "H",
@@ -63,7 +67,9 @@
       "exit_by": "2026-12-28",
       "notes": "rank 3; score -1.44; 5-day return -3.5%, unexplained -7.0%",
       "shares": 24,
-      "entry_price": 32.86
+      "entry_price": 32.86,
+      "exit_order_id": "91a7a6a1-4f05-4834-b040-87bc7bf80c12",
+      "planned_exit_reason": "weekly exit"
     },
     "H-20261223-PFE": {
       "setup": "H",
@@ -83,7 +89,9 @@
       "exit_by": "2026-12-28",
       "notes": "rank 6; score -1.23; 5-day return -1.2%, unexplained -3.4%",
       "shares": 40,
-      "entry_price": 26.38
+      "entry_price": 26.38,
+      "exit_order_id": "d440173d-2bf3-4ee1-8dc9-ddccd3d36c44",
+      "planned_exit_reason": "weekly exit"
     },
     "H-20261223-HD": {
       "setup": "H",
@@ -103,7 +111,9 @@
       "exit_by": "2026-12-28",
       "notes": "rank 11; score -1.08; 5-day return +0.0%, unexplained -3.3%",
       "shares": 3,
-      "entry_price": 332.74
+      "entry_price": 332.74,
+      "exit_order_id": "579a6d15-eb49-43fd-933f-21aa7731afc5",
+      "planned_exit_reason": "weekly exit"
     }
   },
   "universes": {

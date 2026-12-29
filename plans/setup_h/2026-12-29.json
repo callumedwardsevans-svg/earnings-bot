@@ -160,5 +160,43 @@
       "reason": "max 5 open positions"
     }
   ],
-  "warnings": []
+  "warnings": [],
+  "submission": {
+    "mode": "send",
+    "sent": [
+      {
+        "kind": "exit (market sell at the open)",
+        "symbol": "SNPS",
+        "qty": 1,
+        "reason": "weekly exit"
+      },
+      {
+        "kind": "exit (market sell at the open)",
+        "symbol": "AMAT",
+        "qty": 1,
+        "reason": "weekly exit"
+      },
+      {
+        "kind": "exit (market sell at the open)",
+        "symbol": "NKE",
+        "qty": 24,
+        "reason": "weekly exit"
+      },
+      {
+        "kind": "exit (market sell at the open)",
+        "symbol": "PFE",
+        "qty": 40,
+        "reason": "weekly exit"
+      },
+      {
+        "kind": "exit (market sell at the open)",
+        "symbol": "HD",
+        "qty": 3,
+        "reason": "weekly exit"
+      }
+    ],
+    "skipped": [],
+    "errors": [],
+    "equity": 10027.5
+  }
 }
