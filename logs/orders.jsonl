@@ -70,3 +70,23 @@
 {"ts": "2026-12-28T08:21:09+00:00", "event": "error", "symbol": "PFE", "action": "exit", "error": "{\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"40\",\"held_for_orders\":\"40\",\"message\":\"insufficient qty available for order (requested: 40, available: 0)\",\"related_orders\":[\"80786644-f24c-447d-9f3f-c0e99a005275\"],\"symbol\":\"PFE\"}"}
 {"ts": "2026-12-28T08:21:09+00:00", "event": "error", "symbol": "HD", "action": "exit", "error": "{\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"3\",\"held_for_orders\":\"3\",\"message\":\"insufficient qty available for order (requested: 3, available: 0)\",\"related_orders\":[\"ba5a3dc3-ef08-44fc-82f4-fe60405d56f1\"],\"symbol\":\"HD\"}"}
 {"ts": "2026-12-28T19:28:40+00:00", "event": "job_missed", "job": "h_morning", "session": "2026-12-28", "deadline": "2026-12-28T09:28:00-05:00"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "SNPS", "reason": "already holding this stock", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "COHR", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "AMAT", "reason": "already holding this stock", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "MPWR", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "KLAC", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "MU", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "AMD", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "MRVL", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "CIEN", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "TXN", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "AMGN", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "LRCX", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "QCOM", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "TER", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "ADI", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "HD", "reason": "already holding this stock", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "BKNG", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "LITE", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "MS", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T02:39:27+00:00", "event": "skipped", "setup": "H", "symbol": "PG", "reason": "max 5 open positions", "stage": "plan"}

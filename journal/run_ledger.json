@@ -96,6 +96,11 @@
    "last_run": "2026-12-25T04:07:37-05:00",
    "status": "done"
   },
+  "2026-12-28:a_evening": {
+   "attempts": 1,
+   "last_run": "2026-12-28T21:39:24-05:00",
+   "status": "done"
+  },
   "2026-12-28:a_morning": {
    "attempts": 1,
    "last_run": "2026-12-28T03:21:07-05:00",
@@ -106,10 +111,20 @@
    "last_run": "2026-12-28T03:22:02-05:00",
    "status": "done"
   },
+  "2026-12-28:e_evening": {
+   "attempts": 1,
+   "last_run": "2026-12-28T21:39:24-05:00",
+   "status": "done"
+  },
   "2026-12-28:e_morning": {
    "attempts": 1,
    "last_run": "2026-12-28T03:21:08-05:00",
    "status": "done"
+  },
+  "2026-12-28:h_evening": {
+   "attempts": 1,
+   "last_run": "2026-12-28T21:39:27-05:00",
+   "status": "done_with_problems"
   },
   "2026-12-28:h_morning": {
    "attempts": 1,

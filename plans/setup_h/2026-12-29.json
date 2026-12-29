@@ -1,0 +1,164 @@
+{
+  "session": "2026-12-29",
+  "signal_date": "2026-12-28",
+  "setup": "H",
+  "variant": "residual-reversal-weekly",
+  "equity_at_plan": 10037.75,
+  "entry_week": "2026-12-28",
+  "entries": [],
+  "exits": [
+    {
+      "trade_id": "H-20261223-SNPS",
+      "symbol": "SNPS",
+      "qty": 1,
+      "reason": "weekly exit"
+    },
+    {
+      "trade_id": "H-20261223-AMAT",
+      "symbol": "AMAT",
+      "qty": 1,
+      "reason": "weekly exit"
+    },
+    {
+      "trade_id": "H-20261223-NKE",
+      "symbol": "NKE",
+      "qty": 24,
+      "reason": "weekly exit"
+    },
+    {
+      "trade_id": "H-20261223-PFE",
+      "symbol": "PFE",
+      "qty": 40,
+      "reason": "weekly exit"
+    },
+    {
+      "trade_id": "H-20261223-HD",
+      "symbol": "HD",
+      "qty": 3,
+      "reason": "weekly exit"
+    }
+  ],
+  "skipped": [
+    {
+      "symbol": "SNPS",
+      "rank": 1,
+      "score": -2.34,
+      "reason": "already holding this stock"
+    },
+    {
+      "symbol": "COHR",
+      "rank": 2,
+      "score": -1.24,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "AMAT",
+      "rank": 3,
+      "score": -1.23,
+      "reason": "already holding this stock"
+    },
+    {
+      "symbol": "MPWR",
+      "rank": 4,
+      "score": -1.12,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "KLAC",
+      "rank": 5,
+      "score": -1.07,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "MU",
+      "rank": 6,
+      "score": -1.01,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "AMD",
+      "rank": 7,
+      "score": -0.93,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "MRVL",
+      "rank": 8,
+      "score": -0.9,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "CIEN",
+      "rank": 9,
+      "score": -0.89,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "TXN",
+      "rank": 10,
+      "score": -0.86,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "AMGN",
+      "rank": 11,
+      "score": -0.84,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "LRCX",
+      "rank": 12,
+      "score": -0.84,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "QCOM",
+      "rank": 13,
+      "score": -0.81,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "TER",
+      "rank": 14,
+      "score": -0.71,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "ADI",
+      "rank": 15,
+      "score": -0.69,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "HD",
+      "rank": 16,
+      "score": -0.66,
+      "reason": "already holding this stock"
+    },
+    {
+      "symbol": "BKNG",
+      "rank": 17,
+      "score": -0.65,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "LITE",
+      "rank": 18,
+      "score": -0.61,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "MS",
+      "rank": 19,
+      "score": -0.58,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "PG",
+      "rank": 20,
+      "score": -0.54,
+      "reason": "max 5 open positions"
+    }
+  ],
+  "warnings": []
+}
