@@ -95,3 +95,23 @@
 {"ts": "2026-12-29T10:06:03+00:00", "event": "exit_sent", "symbol": "NKE", "qty": 24, "reason": "weekly exit", "trade_id": "H-20261223-NKE"}
 {"ts": "2026-12-29T10:06:03+00:00", "event": "exit_sent", "symbol": "PFE", "qty": 40, "reason": "weekly exit", "trade_id": "H-20261223-PFE"}
 {"ts": "2026-12-29T10:06:03+00:00", "event": "exit_sent", "symbol": "HD", "qty": 3, "reason": "weekly exit", "trade_id": "H-20261223-HD"}
+{"ts": "2026-12-29T23:45:20+00:00", "event": "exit_filled", "trade_id": "H-20261223-SNPS", "symbol": "SNPS", "price": 418.19, "reason": "weekly exit"}
+{"ts": "2026-12-29T23:45:20+00:00", "event": "exit_filled", "trade_id": "H-20261223-AMAT", "symbol": "AMAT", "price": 298.99, "reason": "weekly exit"}
+{"ts": "2026-12-29T23:45:20+00:00", "event": "exit_filled", "trade_id": "H-20261223-NKE", "symbol": "NKE", "price": 33.82, "reason": "weekly exit"}
+{"ts": "2026-12-29T23:45:20+00:00", "event": "exit_filled", "trade_id": "H-20261223-PFE", "symbol": "PFE", "price": 26.6, "reason": "weekly exit"}
+{"ts": "2026-12-29T23:45:20+00:00", "event": "exit_filled", "trade_id": "H-20261223-HD", "symbol": "HD", "price": 330.576667, "reason": "weekly exit"}
+{"ts": "2026-12-29T23:45:22+00:00", "event": "skipped", "setup": "H", "symbol": "MU", "reason": "position too small (< 1 share; limited by risk)", "stage": "plan"}
+{"ts": "2026-12-29T23:45:22+00:00", "event": "skipped", "setup": "H", "symbol": "MPWR", "reason": "position too small (< 1 share; limited by risk)", "stage": "plan"}
+{"ts": "2026-12-29T23:45:22+00:00", "event": "skipped", "setup": "H", "symbol": "TER", "reason": "max 2 positions in Information Technology", "stage": "plan"}
+{"ts": "2026-12-29T23:45:22+00:00", "event": "skipped", "setup": "H", "symbol": "TXN", "reason": "max 2 positions in Information Technology", "stage": "plan"}
+{"ts": "2026-12-29T23:45:22+00:00", "event": "skipped", "setup": "H", "symbol": "MRVL", "reason": "max 2 positions in Information Technology", "stage": "plan"}
+{"ts": "2026-12-29T23:45:22+00:00", "event": "skipped", "setup": "H", "symbol": "CIEN", "reason": "max 2 positions in Information Technology", "stage": "plan"}
+{"ts": "2026-12-29T23:45:22+00:00", "event": "skipped", "setup": "H", "symbol": "AMAT", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T23:45:22+00:00", "event": "skipped", "setup": "H", "symbol": "ADI", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T23:45:22+00:00", "event": "skipped", "setup": "H", "symbol": "BKNG", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T23:45:22+00:00", "event": "skipped", "setup": "H", "symbol": "AMD", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T23:45:22+00:00", "event": "skipped", "setup": "H", "symbol": "MS", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T23:45:22+00:00", "event": "skipped", "setup": "H", "symbol": "VRT", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T23:45:22+00:00", "event": "skipped", "setup": "H", "symbol": "LITE", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T23:45:22+00:00", "event": "skipped", "setup": "H", "symbol": "AAPL", "reason": "max 5 open positions", "stage": "plan"}
+{"ts": "2026-12-29T23:45:22+00:00", "event": "skipped", "setup": "H", "symbol": "KLAC", "reason": "max 5 open positions", "stage": "plan"}

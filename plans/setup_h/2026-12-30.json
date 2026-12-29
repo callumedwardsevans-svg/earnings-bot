@@ -1,0 +1,179 @@
+{
+  "session": "2026-12-30",
+  "signal_date": "2026-12-29",
+  "setup": "H",
+  "variant": "residual-reversal-weekly",
+  "equity_at_plan": 10026.1,
+  "entry_week": "2026-12-28",
+  "entries": [
+    {
+      "trade_id": "H-20261230-SNPS",
+      "symbol": "SNPS",
+      "sector": "Information Technology",
+      "signal_date": "2026-12-29",
+      "entry_date": "2026-12-30",
+      "limit": 428.05,
+      "stop": 382.59,
+      "target": null,
+      "qty": 1,
+      "risk_usd": 45.46,
+      "size_limited_by": "risk",
+      "exit_by": "2027-01-04",
+      "notes": "rank 1; score -1.78; 5-day return -11.2%, unexplained -9.9%"
+    },
+    {
+      "trade_id": "H-20261230-COHR",
+      "symbol": "COHR",
+      "sector": "Information Technology",
+      "signal_date": "2026-12-29",
+      "entry_date": "2026-12-30",
+      "limit": 253.16,
+      "stop": 206.84,
+      "target": null,
+      "qty": 1,
+      "risk_usd": 46.32,
+      "size_limited_by": "risk",
+      "exit_by": "2027-01-04",
+      "notes": "rank 4; score -0.81; 5-day return -12.8%, unexplained -8.0%"
+    },
+    {
+      "trade_id": "H-20261230-GOOGL",
+      "symbol": "GOOGL",
+      "sector": "Communication Services",
+      "signal_date": "2026-12-29",
+      "entry_date": "2026-12-30",
+      "limit": 291.26,
+      "stop": 268.4,
+      "target": null,
+      "qty": 3,
+      "risk_usd": 68.58,
+      "size_limited_by": "risk",
+      "exit_by": "2027-01-04",
+      "notes": "rank 6; score -0.74; 5-day return -1.6%, unexplained -2.9%"
+    },
+    {
+      "trade_id": "H-20261230-UBER",
+      "symbol": "UBER",
+      "sector": "Industrials",
+      "signal_date": "2026-12-29",
+      "entry_date": "2026-12-30",
+      "limit": 60.04,
+      "stop": 55.29,
+      "target": null,
+      "qty": 15,
+      "risk_usd": 71.25,
+      "size_limited_by": "risk",
+      "exit_by": "2027-01-04",
+      "notes": "rank 9; score -0.70; 5-day return -2.6%, unexplained -3.2%"
+    },
+    {
+      "trade_id": "H-20261230-GOOG",
+      "symbol": "GOOG",
+      "sector": "Communication Services",
+      "signal_date": "2026-12-29",
+      "entry_date": "2026-12-30",
+      "limit": 287.38,
+      "stop": 265.01,
+      "target": null,
+      "qty": 3,
+      "risk_usd": 67.11,
+      "size_limited_by": "risk",
+      "exit_by": "2027-01-04",
+      "notes": "rank 11; score -0.69; 5-day return -1.4%, unexplained -2.7%"
+    }
+  ],
+  "exits": [],
+  "skipped": [
+    {
+      "symbol": "MU",
+      "rank": 2,
+      "score": -1.1,
+      "reason": "position too small (< 1 share; limited by risk)"
+    },
+    {
+      "symbol": "MPWR",
+      "rank": 3,
+      "score": -0.91,
+      "reason": "position too small (< 1 share; limited by risk)"
+    },
+    {
+      "symbol": "TER",
+      "rank": 5,
+      "score": -0.76,
+      "reason": "max 2 positions in Information Technology"
+    },
+    {
+      "symbol": "TXN",
+      "rank": 7,
+      "score": -0.73,
+      "reason": "max 2 positions in Information Technology"
+    },
+    {
+      "symbol": "MRVL",
+      "rank": 8,
+      "score": -0.72,
+      "reason": "max 2 positions in Information Technology"
+    },
+    {
+      "symbol": "CIEN",
+      "rank": 10,
+      "score": -0.69,
+      "reason": "max 2 positions in Information Technology"
+    },
+    {
+      "symbol": "AMAT",
+      "rank": 12,
+      "score": -0.68,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "ADI",
+      "rank": 13,
+      "score": -0.63,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "BKNG",
+      "rank": 14,
+      "score": -0.6,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "AMD",
+      "rank": 15,
+      "score": -0.55,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "MS",
+      "rank": 16,
+      "score": -0.5,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "VRT",
+      "rank": 17,
+      "score": -0.48,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "LITE",
+      "rank": 18,
+      "score": -0.44,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "AAPL",
+      "rank": 19,
+      "score": -0.43,
+      "reason": "max 5 open positions"
+    },
+    {
+      "symbol": "KLAC",
+      "rank": 20,
+      "score": -0.4,
+      "reason": "max 5 open positions"
+    }
+  ],
+  "warnings": []
+}
