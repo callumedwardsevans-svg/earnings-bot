@@ -134,6 +134,96 @@
       "exit_date": "2026-12-29",
       "exit_reason": "weekly exit",
       "universe_return": 0.011662056617937622
+    },
+    "H-20261230-SNPS": {
+      "setup": "H",
+      "variant": "residual-reversal-weekly",
+      "status": "submitted",
+      "symbol": "SNPS",
+      "sector": "Information Technology",
+      "signal_date": "2026-12-29",
+      "entry_date": "2026-12-30",
+      "ref_price": 428.05,
+      "stop": 382.59,
+      "target": null,
+      "qty_ordered": 1,
+      "order_id": "ee40cf48-1163-4c22-8e83-579eebfd4517",
+      "eps_surprise_pct": null,
+      "gap_pct": null,
+      "exit_by": "2027-01-04",
+      "notes": "rank 1; score -1.78; 5-day return -11.2%, unexplained -9.9%"
+    },
+    "H-20261230-COHR": {
+      "setup": "H",
+      "variant": "residual-reversal-weekly",
+      "status": "submitted",
+      "symbol": "COHR",
+      "sector": "Information Technology",
+      "signal_date": "2026-12-29",
+      "entry_date": "2026-12-30",
+      "ref_price": 253.16,
+      "stop": 206.84,
+      "target": null,
+      "qty_ordered": 1,
+      "order_id": "faa4015d-e21c-4fd2-91f9-ff92b3ce02fb",
+      "eps_surprise_pct": null,
+      "gap_pct": null,
+      "exit_by": "2027-01-04",
+      "notes": "rank 4; score -0.81; 5-day return -12.8%, unexplained -8.0%"
+    },
+    "H-20261230-GOOGL": {
+      "setup": "H",
+      "variant": "residual-reversal-weekly",
+      "status": "submitted",
+      "symbol": "GOOGL",
+      "sector": "Communication Services",
+      "signal_date": "2026-12-29",
+      "entry_date": "2026-12-30",
+      "ref_price": 291.26,
+      "stop": 268.4,
+      "target": null,
+      "qty_ordered": 3,
+      "order_id": "17cf67f7-1f19-4918-883d-f8599137b596",
+      "eps_surprise_pct": null,
+      "gap_pct": null,
+      "exit_by": "2027-01-04",
+      "notes": "rank 6; score -0.74; 5-day return -1.6%, unexplained -2.9%"
+    },
+    "H-20261230-UBER": {
+      "setup": "H",
+      "variant": "residual-reversal-weekly",
+      "status": "submitted",
+      "symbol": "UBER",
+      "sector": "Industrials",
+      "signal_date": "2026-12-29",
+      "entry_date": "2026-12-30",
+      "ref_price": 60.04,
+      "stop": 55.29,
+      "target": null,
+      "qty_ordered": 15,
+      "order_id": "14771a24-292f-41e1-9751-9a8474de8ee3",
+      "eps_surprise_pct": null,
+      "gap_pct": null,
+      "exit_by": "2027-01-04",
+      "notes": "rank 9; score -0.70; 5-day return -2.6%, unexplained -3.2%"
+    },
+    "H-20261230-GOOG": {
+      "setup": "H",
+      "variant": "residual-reversal-weekly",
+      "status": "submitted",
+      "symbol": "GOOG",
+      "sector": "Communication Services",
+      "signal_date": "2026-12-29",
+      "entry_date": "2026-12-30",
+      "ref_price": 287.38,
+      "stop": 265.01,
+      "target": null,
+      "qty_ordered": 3,
+      "order_id": "adc42c06-e740-4bf7-bb56-f139bd21a3bd",
+      "eps_surprise_pct": null,
+      "gap_pct": null,
+      "exit_by": "2027-01-04",
+      "notes": "rank 11; score -0.69; 5-day return -1.4%, unexplained -2.7%"
     }
   },
   "universes": {
@@ -444,5 +534,5 @@
       "TMUS"
     ]
   },
-  "last_entry_week": "2026-12-21"
+  "last_entry_week": "2026-12-28"
 }
