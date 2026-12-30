@@ -120,3 +120,4 @@
 {"ts": "2026-12-30T11:57:24+00:00", "event": "entry_sent", "trade_id": "H-20261230-GOOGL", "symbol": "GOOGL", "qty": 3, "limit": 291.26, "stop": 268.4, "target": null, "order_id": "17cf67f7-1f19-4918-883d-f8599137b596"}
 {"ts": "2026-12-30T11:57:24+00:00", "event": "entry_sent", "trade_id": "H-20261230-UBER", "symbol": "UBER", "qty": 15, "limit": 60.04, "stop": 55.29, "target": null, "order_id": "14771a24-292f-41e1-9751-9a8474de8ee3"}
 {"ts": "2026-12-30T11:57:24+00:00", "event": "entry_sent", "trade_id": "H-20261230-GOOG", "symbol": "GOOG", "qty": 3, "limit": 287.38, "stop": 265.01, "target": null, "order_id": "adc42c06-e740-4bf7-bb56-f139bd21a3bd"}
+{"ts": "2026-12-30T20:58:00+00:00", "event": "e_order_sent", "job": "close", "delta": 6, "tif": "day", "exposure": 1.0, "client_order_id": "E-20261230-close"}

@@ -16,5 +16,40 @@
     "base": 0.5852508103759343,
     "tom_full_day": false,
     "tom_overnight": true
+  },
+  "close": {
+    "mode": "send",
+    "exposure_target": 1.0,
+    "target_shares": 13,
+    "current_shares": 7,
+    "shares_on_order": 0,
+    "equity": 9961.38,
+    "ref_price": 736.27,
+    "delta": 6,
+    "held_back": null,
+    "trend_in": true,
+    "sigma20": 0.20504029703592946,
+    "vol_scale": 0.5852508103759343,
+    "base": 0.5852508103759343,
+    "tom_full_day": false,
+    "tom_overnight": true,
+    "order": {
+      "id": "ea2d85ff-56c5-4c0e-80a6-4c44a7c36bcf",
+      "client_order_id": "E-20261230-close",
+      "symbol": "SPY",
+      "side": "buy",
+      "type": "market",
+      "time_in_force": "day",
+      "status": "pending_new",
+      "order_class": "simple",
+      "qty": 6.0,
+      "filled_qty": 0.0,
+      "filled_avg_price": null,
+      "limit_price": null,
+      "stop_price": null,
+      "submitted_at": "2026-12-30T20:58:00.222377+00:00",
+      "filled_at": null,
+      "legs": []
+    }
   }
 }
