@@ -138,7 +138,7 @@
     "H-20261230-SNPS": {
       "setup": "H",
       "variant": "residual-reversal-weekly",
-      "status": "submitted",
+      "status": "open",
       "symbol": "SNPS",
       "sector": "Information Technology",
       "signal_date": "2026-12-29",
@@ -151,12 +151,14 @@
       "eps_surprise_pct": null,
       "gap_pct": null,
       "exit_by": "2027-01-04",
-      "notes": "rank 1; score -1.78; 5-day return -11.2%, unexplained -9.9%"
+      "notes": "rank 1; score -1.78; 5-day return -11.2%, unexplained -9.9%",
+      "shares": 1,
+      "entry_price": 421.4
     },
     "H-20261230-COHR": {
       "setup": "H",
       "variant": "residual-reversal-weekly",
-      "status": "submitted",
+      "status": "open",
       "symbol": "COHR",
       "sector": "Information Technology",
       "signal_date": "2026-12-29",
@@ -169,12 +171,14 @@
       "eps_surprise_pct": null,
       "gap_pct": null,
       "exit_by": "2027-01-04",
-      "notes": "rank 4; score -0.81; 5-day return -12.8%, unexplained -8.0%"
+      "notes": "rank 4; score -0.81; 5-day return -12.8%, unexplained -8.0%",
+      "shares": 1,
+      "entry_price": 249.06
     },
     "H-20261230-GOOGL": {
       "setup": "H",
       "variant": "residual-reversal-weekly",
-      "status": "submitted",
+      "status": "open",
       "symbol": "GOOGL",
       "sector": "Communication Services",
       "signal_date": "2026-12-29",
@@ -187,12 +191,14 @@
       "eps_surprise_pct": null,
       "gap_pct": null,
       "exit_by": "2027-01-04",
-      "notes": "rank 6; score -0.74; 5-day return -1.6%, unexplained -2.9%"
+      "notes": "rank 6; score -0.74; 5-day return -1.6%, unexplained -2.9%",
+      "shares": 3,
+      "entry_price": 283.916667
     },
     "H-20261230-UBER": {
       "setup": "H",
       "variant": "residual-reversal-weekly",
-      "status": "submitted",
+      "status": "open",
       "symbol": "UBER",
       "sector": "Industrials",
       "signal_date": "2026-12-29",
@@ -205,12 +211,14 @@
       "eps_surprise_pct": null,
       "gap_pct": null,
       "exit_by": "2027-01-04",
-      "notes": "rank 9; score -0.70; 5-day return -2.6%, unexplained -3.2%"
+      "notes": "rank 9; score -0.70; 5-day return -2.6%, unexplained -3.2%",
+      "shares": 15,
+      "entry_price": 59.04
     },
     "H-20261230-GOOG": {
       "setup": "H",
       "variant": "residual-reversal-weekly",
-      "status": "submitted",
+      "status": "open",
       "symbol": "GOOG",
       "sector": "Communication Services",
       "signal_date": "2026-12-29",
@@ -223,7 +231,9 @@
       "eps_surprise_pct": null,
       "gap_pct": null,
       "exit_by": "2027-01-04",
-      "notes": "rank 11; score -0.69; 5-day return -1.4%, unexplained -2.7%"
+      "notes": "rank 11; score -0.69; 5-day return -1.4%, unexplained -2.7%",
+      "shares": 3,
+      "entry_price": 280.22
     }
   },
   "universes": {

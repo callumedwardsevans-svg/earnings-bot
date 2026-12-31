@@ -1,0 +1,12 @@
+{
+  "session": "2026-12-31",
+  "signal_date": "2026-12-30",
+  "setup": "H",
+  "variant": "residual-reversal-weekly",
+  "equity_at_plan": 9985.8,
+  "entry_week": null,
+  "entries": [],
+  "exits": [],
+  "skipped": [],
+  "warnings": []
+}
