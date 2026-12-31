@@ -1,0 +1,43 @@
+{
+  "session": "2027-01-04",
+  "signal_date": "2026-12-31",
+  "setup": "H",
+  "variant": "residual-reversal-weekly",
+  "equity_at_plan": 9972.97,
+  "entry_week": null,
+  "entries": [],
+  "exits": [
+    {
+      "trade_id": "H-20261230-SNPS",
+      "symbol": "SNPS",
+      "qty": 1,
+      "reason": "weekly exit"
+    },
+    {
+      "trade_id": "H-20261230-COHR",
+      "symbol": "COHR",
+      "qty": 1,
+      "reason": "weekly exit"
+    },
+    {
+      "trade_id": "H-20261230-GOOGL",
+      "symbol": "GOOGL",
+      "qty": 3,
+      "reason": "weekly exit"
+    },
+    {
+      "trade_id": "H-20261230-UBER",
+      "symbol": "UBER",
+      "qty": 15,
+      "reason": "weekly exit"
+    },
+    {
+      "trade_id": "H-20261230-GOOG",
+      "symbol": "GOOG",
+      "qty": 3,
+      "reason": "weekly exit"
+    }
+  ],
+  "skipped": [],
+  "warnings": []
+}
